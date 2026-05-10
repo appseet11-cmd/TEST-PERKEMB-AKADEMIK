@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analisis Perkembangan Akademik - SMP 56 Jakarta</title>
+<style>
+:root{--primary:#1a237e;--secondary:#0d47a1;--accent:#ff6f00;--answered:#1565c0;--unanswered:#c62828;--ind-answered:#1b5e20;--ind-unanswered:#c62828;--light:#e3f2fd;--success:#2e7d32}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#e8eaf6,#c5cae9);min-height:100vh;padding-bottom:40px}
+.container{max-width:900px;margin:0 auto;padding:20px}
+.card{background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.15);padding:25px;margin-bottom:20px}
+h1{color:var(--primary);text-align:center;font-size:1.5em;margin-bottom:5px}
+h2{color:var(--secondary);font-size:1.3em;margin-bottom:15px;border-bottom:2px solid var(--accent);padding-bottom:8px}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;font-weight:600;margin-bottom:5px;color:#333}
+.form-group input,.form-group select{width:100%;padding:10px;border:2px solid #bbdefb;border-radius:8px;font-size:1em;transition:.3s}
+.form-group input:focus,.form-group select:focus{border-color:var(--primary);outline:none;box-shadow:0 0 8px rgba(26,35,126,.2)}
+.btn{padding:12px 24px;border:none;border-radius:8px;font-size:1em;font-weight:600;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--secondary)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#e65100}
+.btn-success{background:var(--success);color:#fff}
+.btn-success:hover{background:#1b5e20}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.aspect-nav{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.aspect-btn{padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer;border:2px solid transparent;transition:.3s;font-size:.9em}
+.aspect-btn.active{border-color:var(--accent);transform:scale(1.02)}
+.aspect-btn.answered{background:var(--answered);color:#fff}
+.aspect-btn.unanswered{background:var(--unanswered);color:#fff}
+.progress-bar{width:100%;height:8px;background:#e0e0e0;border-radius:4px;margin:10px 0;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#ff8f00);border-radius:4px;transition:width .5s}
+.nav-indicators{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}
+.nav-ind{padding:6px 10px;border-radius:6px;font-size:.8em;font-weight:600;cursor:pointer;transition:.3s;text-align:center;flex:1;min-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-ind.answered{background:var(--ind-answered);color:#fff}
+.nav-ind.unanswered{background:var(--ind-unanswered);color:#fff}
+.nav-ind.active{box-shadow:0 0 0 2px var(--accent)}
+.question-box{background:var(--light);border-radius:10px;padding:20px;margin:15px 0;border-left:4px solid var(--primary)}
+.question-text{font-size:1.05em;line-height:1.6;margin-bottom:15px;color:#333}
+.options{display:flex;flex-direction:column;gap:10px}
+.option{padding:12px 15px;border:2px solid #bbdefb;border-radius:8px;cursor:pointer;transition:.3s;display:flex;align-items:center;gap:10px}
+.option:hover{background:#e3f2fd;border-color:var(--primary)}
+.option.selected{background:#bbdefb;border-color:var(--primary);font-weight:600}
+.question-footer{display:flex;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap;gap:10px}
+.nav-btns{display:flex;gap:10px}
+.hidden{display:none!important}
+#passwordModal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:1000}
+.modal-content{background:#fff;border-radius:16px;padding:30px;text-align:center;max-width:420px;width:90%}
+.confirm-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:999}
+.confirm-box{background:#fff;border-radius:12px;padding:25px;max-width:400px;width:90%;text-align:center}
+.confirm-actions{display:flex;gap:10px;margin-top:20px;justify-content:center}
+.report-table{width:100%;border-collapse:collapse;margin:15px 0;font-size:.9em}
+.report-table th,.report-table td{border:1px solid #ddd;padding:10px;text-align:center}
+.report-table th{background:var(--primary);color:#fff}
+.report-table tr:nth-child(even){background:#f5f5f5}
+/* SIGNATURE LAYOUT SESUAI PERMINTAAN */
+.sig-container { display: flex; justify-content: space-between; margin-top: 60px; width: 100%; }
+.sig-box { width: 45%; }
+.sig-title { margin: 0; font-weight: bold; font-size: 1em; }
+.sig-spacer-2 { display: block; height: 32px; } /* ~2 spasi */
+.sig-name { text-decoration: underline; display: inline-block; min-width: 180px; margin: 0; padding-bottom: 2px; }
+.sig-spacer-1 { display: block; height: 16px; } /* ~1 spasi */
+.sig-nip { margin: 0; text-align: left; display: inline-block; }
+.sig-right-inner { text-align: left; display: inline-block; }
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:.85em;font-weight:600;color:#fff}
+.badge-good{background:var(--success)}
+.badge-average{background:#f57f17}
+.badge-low{background:var(--unanswered)}
+.score-display{font-size:2em;font-weight:700;color:var(--primary);text-align:center;margin:15px 0}
+.loading-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(255,255,255,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2000}
+.spinner{width:40px;height:40px;border:4px solid #e0e0e0;border-top:4px solid var(--primary);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:15px}
+@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@media(max-width:600px){.container{padding:10px}.card{padding:15px}.nav-ind{min-width:70px;font-size:.7em}.question-footer{flex-direction:column}.sig-container{flex-direction:column;gap:40px}.sig-box{width:100%;text-align:center}.sig-right-inner{margin:0 auto}}
+</style>
+</head>
+<body>
+<!-- PASSWORD MODAL -->
+<div id="passwordModal">
+<div class="modal-content">
+<div style="font-size:2.5em;margin-bottom:10px">🏫</div>
+<h2>SMP 56 Jakarta</h2>
+<p style="margin:15px 0;color:#666">Masukkan password untuk mengakses sistem penilaian</p>
+<div class="form-group"><input type="password" id="accessPassword" placeholder="Password..." onkeypress="if(event.key==='Enter')checkPassword()"></div>
+<button class="btn btn-primary" onclick="checkPassword()">Masuk</button>
+<p id="passError" style="color:red;margin-top:10px;display:none">Password salah!</p>
+</div>
+</div>
+<!-- LOADING OVERLAY -->
+<div id="loadingOverlay" class="loading-overlay hidden">
+<div class="spinner"></div>
+<p style="font-weight:600;color:#333">Mengirim jawaban & memproses laporan PDF...</p>
+</div>
+<!-- CONFIRM MODAL -->
+<div id="confirmModal" class="confirm-modal hidden">
+<div class="confirm-box">
+<h2 style="color:var(--primary);margin-bottom:10px">📤 Konfirmasi Pengiriman</h2>
+<p id="confirmText" style="margin-bottom:15px"></p>
+<div class="confirm-actions">
+<button class="btn btn-accent" onclick="closeConfirm()">Batal</button>
+<button class="btn btn-success" onclick="finalSubmit()">Ya, Kirim Sekarang</button>
+</div>
+</div>
+</div>
+<!-- LOGIN SECTION -->
+<div class="container" id="loginSection">
+<div class="card">
+<div style="font-size:2.5em;text-align:center;margin-bottom:10px">🏫</div>
+<h1>Analisis Perkembangan Akademik Siswa</h1>
+<p style="text-align:center;color:#666;margin-bottom:20px">Kelas 9 SMP 56 Jakarta | Tahun Ajaran 2025/2026</p>
+<div class="form-group"><label>Nama Lengkap:</label><input type="text" id="studentName" placeholder="Masukkan nama lengkap"></div>
+<div class="form-group"><label>Nomor Induk Siswa (NIS):</label><input type="text" id="studentNIS" placeholder="Masukkan NIS"></div>
+<div class="form-group"><label>Kelas:</label><select id="studentClass"><option value="">-- Pilih Kelas --</option><option value="9A">Kelas 9A</option><option value="9B">Kelas 9B</option><option value="9C">Kelas 9C</option><option value="9D">Kelas 9D</option><option value="9E">Kelas 9E</option><option value="9F">Kelas 9F</option><option value="9G">Kelas 9G</option><option value="9H">Kelas 9H</option><option value="9I">Kelas 9I</option><option value="9J">Kelas 9J</option></select></div>
+<button class="btn btn-primary" onclick="startAssessment()" style="width:100%">🚀 Mulai Penilaian</button>
+</div>
+</div>
+<!-- ASSESSMENT SECTION -->
+<div class="container hidden" id="assessmentSection">
+<div class="card">
+<h2 id="aspectTitle">Aspek Pengetahuan (Kognitif)</h2>
+<div class="aspect-nav" id="aspectNav"></div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<p id="progressText" style="text-align:center;font-size:.85em;color:#666"></p>
+<div class="nav-indicators" id="navIndicators"></div>
+<div id="questionArea">
+<div class="question-box">
+<div class="question-text" id="questionText"></div>
+<div class="options" id="optionsContainer"></div>
+</div>
+</div>
+<div class="question-footer">
+<div id="questionCounter" style="font-weight:600;color:var(--secondary)"></div>
+<div class="nav-btns">
+<button class="btn btn-accent" id="prevBtn" onclick="prevQuestion()">← Sebelumnya</button>
+<button class="btn btn-primary" id="nextBtn" onclick="handleNext()">Selanjutnya →</button>
+</div>
+</div>
+</div>
+</div>
+<!-- REPORT SECTION -->
+<div class="container hidden" id="reportSection">
+<div class="card" id="reportContent"></div>
+<div style="text-align:center;margin-top:20px">
+<button class="btn btn-primary" onclick="downloadPDF()">📥 Download Laporan PDF</button>
+<button class="btn btn-accent" onclick="location.reload()" style="margin-left:10px">🔄 Kembali ke Awal</button>
+</div>
+</div>
+<script>
+const ACCESS_PASSWORD = "SMP56JAKARTA2026";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZgsvG_mNnkSgAqt4kDz1-BkmBLimLr4MaTuOoRxGqMM6khCEfwo1_pv6t-Z7UNXNm/exec"; // ⚠️ GANTI SETELAH DEPLOY
+let currentAspect = 'cognitive', currentQuestionIndex = 0, studentInfo = {}, answers = {}, totalQuestions = 0;
+let SERVER_PDF_URL = null;
+
+const questions = {
+cognitive: {title:"Aspek Pengetahuan (Kognitif)",indicators:[{name:"Menganalisis permasalahan dan gagasan secara logis",count:5},{name:"Memprioritaskan informasi berdasarkan relevansi dan validitas",count:10},{name:"Menggunakan kemampuan literasi untuk menyelesaikan masalah kontekstual",count:15},{name:"Menggunakan kemampuan numerasi untuk menyelesaikan masalah kontekstual",count:5},{name:"Membuat keputusan berbasis bukti dengan mempertimbangkan berbagai perspektif",count:5}],
+questions:[
+{ind:0,q:"Seorang siswa mengamati bahwa nilai matematika kelasnya menurun selama 3 bulan terakhir. Ia mengumpulkan data dan menemukan bahwa penurunan terjadi setelah perubahan jadwal pelajaran. Kesimpulan yang paling logis adalah...",options:["Nilai menurun karena siswa malas belajar","Perubahan jadwal tidak berpengaruh sama sekali","Perubahan jadwal kemungkinan mempengaruhi kondisi belajar siswa sehingga nilai menurun","Guru matematika yang kurang kompeten"],correct:2},
+{ind:0,q:"Dalam sebuah debat tentang penggunaan smartphone di sekolah, siswa A berargumen bahwa smartphone mengganggu belajar, siswa B mengatakan smartphone memudahkan akses informasi. Analisis yang paling tepat adalah...",options:["Kedua argumen memiliki dasar yang valid dan perlu dicari titik keseimbangan penggunaannya","Siswa A benar karena smartphone pasti mengganggu","Siswa B benar karena teknologi selalu menguntungkan","Kedua siswa tidak memiliki argumen yang kuat"],correct:0},
+{ind:0,q:"Data menunjukkan siswa yang sarapan pagi memiliki konsentrasi lebih baik saat ujian. Namun, ada siswa yang tidak sarapan tetapi tetap berprestasi. Kesimpulan logis adalah...",options:["Sarapan tidak berpengaruh terhadap konsentrasi","Semua siswa harus dipaksa sarapan","Sarapan cenderung membantu konsentrasi tetapi bukan satu-satunya faktor penentu prestasi","Hanya siswa pintar yang bisa berprestasi tanpa sarapan"],correct:3},
+{ind:0,q:"Sekolah menerapkan program literasi 15 menit membaca sebelum pelajaran. Setelah 6 bulan, nilai Bahasa Indonesia meningkat tetapi Matematika tetap. Analisis yang tepat adalah...",options:["Program literasi hanya efektif untuk Matematika","Program literasi berhasil meningkatkan kemampuan berbahasa tetapi perlu strategi lain untuk Matematika","Program literasi gagal total","Nilai Matematika seharusnya juga naik tanpa perlu strategi lain"],correct:1},
+{ind:0,q:"Seorang peneliti pendidikan menemukan korelasi positif antara jam belajar di rumah dengan nilai ujian. Namun, beberapa siswa yang belajar sedikit tetap mendapat nilai tinggi. Penjelasan paling logis adalah...",options:["Jam belajar tidak ada hubungannya dengan nilai","Kualitas belajar dan kemampuan pemahaman juga berperan selain durasi","Penelitian tersebut salah","Siswa yang berprestasi tinggi tidak perlu belajar"],correct:2},
+{ind:1,q:"Anda membaca artikel di media sosial yang mengklaim bahwa 'siswa yang minum 8 gelas air sehari nilai ujiannya naik 50%'. Informasi mana yang PALING relevan untuk memvalidasi klaim tersebut?",options:["Jumlah like dan share artikel tersebut","Penelitian ilmiah yang mendukung klaim tersebut","Warna sampul artikel","Nama penulis artikel"],correct:1},
+{ind:1,q:"Dalam memilih sumber untuk tugas akhir, manakah sumber yang PALING valid?",options:["Blog pribadi tanpa referensi","Jurnal ilmiah peer-review yang terindeks","Postingan Instagram influencer pendidikan","Forum diskusi online anonim"],correct:3},
+{ind:1,q:"Seorang guru memberikan data bahwa 90% siswa kelas 9 lulus UN tahun lalu. Informasi tambahan mana yang PALING relevan untuk memahami data tersebut?",options:["Warna seragam siswa tahun lalu","Jumlah siswa yang mengikuti UN dan distribusi nilai mereka","Nama kepala sekolah tahun lalu","Jumlah guru di sekolah"],correct:0},
+{ind:1,q:"Anda menemukan dua berita tentang kebijakan sekolah baru: satu dari website resmi sekolah dan satu dari akun media sosial anonim. Mana yang harus diprioritaskan?",options:["Keduanya sama validnya","Akun media sosial karena lebih cepat","Website resmi sekolah karena merupakan sumber resmi","Tidak perlu memverifikasi"],correct:2},
+{ind:1,q:"Dalam menyusun proposal penelitian tentang efektivitas metode pembelajaran online, informasi mana yang PALING relevan?",options:["Sejarah internet dunia","Data hasil penelitian sebelumnya tentang pembelajaran online","Jumlah pengguna media sosial di Indonesia","Biaya pembuatan website"],correct:1},
+{ind:1,q:"Sebuah survei menunjukkan 80% siswa menyukai pelajaran IPA. Informasi tambahan mana yang PALING penting untuk menilai validitas survei?",options:["Metode pengambilan sampel dan jumlah responden","Warna kuesioner","Hari survei dilakukan","Jumlah halaman kuesioner"],correct:0},
+{ind:1,q:"Anda diminta memilih antara dua strategi belajar: strategi A berdasarkan pengalaman pribadi teman, strategi B berdasarkan hasil penelitian terkontrol. Mana yang harus diprioritaskan?",options:["Strategi A karena dari teman dekat","Keduanya sama baiknya","Tidak ada yang perlu dipilih","Strategi B karena berdasarkan penelitian ilmiah yang terukur"],correct:3},
+{ind:1,q:"Dalam mengevaluasi informasi tentang bahaya gadget bagi anak, manakah informasi yang PALING valid?",options:["Testimoni orang tua di grup WhatsApp","Artikel di website rumah sakit anak yang ditulis oleh dokter spesialis","Iklan produk anti-radiasi","Video viral di TikTok"],correct:2},
+{ind:1,q:"Sebuah laporan menyatakan sekolah X adalah yang terbaik di Jakarta. Data mana yang PALING relevan untuk memvalidasi pernyataan tersebut?",options:["Jumlah pohon di halaman sekolah","Kriteria penilaian, data prestasi, dan perbandingan dengan sekolah lain","Warna cat gedung sekolah","Jumlah karyawan sekolah"],correct:1},
+{ind:1,q:"Ketika membaca hasil penelitian yang menyatakan 'metode X meningkatkan prestasi 200%', informasi mana yang PALING penting dicek terlebih dahulu?",options:["Font yang digunakan dalam publikasi","Sampel penelitian, metode pengukuran, dan baseline data","Tanggal publikasi","Jumlah halaman laporan"],correct:3},
+{ind:2,q:"Bacalah teks berikut: 'Kampung Naga di Tasikmalaya masih memegang tradisi leluhur. Listrik hanya dinyalakan setelah maghrib, dan warga tidak menggunakan kendaraan bermotor di dalam kampung. Namun, generasi muda mulai meninggalkan tradisi ini karena tertarik dengan kehidupan kota.' Masalah utama yang dihadapi Kampung Naga adalah...",options:["Konflik antara pelestarian tradisi dan modernisasi yang mempengaruhi minat generasi muda","Kurangnya listrik di Kampung Naga","Tidak ada kendaraan bermotor","Generasi muda tidak berpendidikan"],correct:0},
+{ind:2,q:"Sebuah sekolah di Jakarta menerapkan program 'Green School' dengan menanam pohon, membuat kompos, dan mengurangi plastik. Setelah 1 tahun, volume sampah berkurang 40% tetapi biaya operasional naik 15%. Tantangan yang dihadapi sekolah adalah...",options:["Program Green School gagal total","Sekolah harus menghentikan program Green School","Menyeimbangkan manfaat lingkungan dengan keterbatasan biaya operasional","Tidak ada tantangan yang berarti"],correct:2},
+{ind:2,q:"Bacalah narasi: 'Di sebuah desa, sebagian besar lahan pertanian berubah menjadi perumahan. Petani yang kehilangan lahan berpindah pekerjaan menjadi buruh pabrik dengan upah rendah. Kualitas lingkungan menurun karena berkurangnya area resapan air.' Dampak jangka panjang yang paling mengkhawatirkan adalah...",options:["Harga rumah akan turun","Berkurangnya ketahanan pangan dan meningkatnya risiko banjir","Petani menjadi lebih sejahtera","Pabrik akan tutup"],correct:1},
+{ind:2,q:"Seorang siswa bernama Rina berasal dari keluarga kurang mampu. Ayahnya seorang tukang becak dan ibunya penjual nasi goreng. Rina harus membantu orang tua berjualan setelah pulang sekolah. Nilainya di sekolah rata-rata tetapi ia memiliki semangat belajar tinggi. Sebagai guru, tindakan paling tepat adalah...",options:["Meminta Rina berhenti berjualan","Mengabaikan kondisi Rina","Memberikan bimbingan belajar gratis dan fleksibel serta mempertimbangkan beasiswa","Menurunkan standar nilai untuk Rina"],correct:3},
+{ind:2,q:"Bacalah teks: 'Media sosial telah mengubah cara remaja berinteraksi. Banyak remaja menghabiskan lebih dari 5 jam sehari di media sosial. Penelitian menunjukkan korelasi antara penggunaan media sosial berlebih dengan penurunan kemampuan komunikasi tatap muka dan peningkatan kecemasan sosial.' Solusi yang paling tepat adalah...",options:["Melarang seluruh penggunaan media sosial bagi remaja","Mengedukasi remaja tentang penggunaan media sosial yang sehat dan seimbang","Menutup semua platform media sosial","Mengabaikan masalah karena ini adalah kemajuan teknologi"],correct:0},
+{ind:2,q:"Sebuah研究发现 bahwa siswa yang terlibat dalam kegiatan ekstrakurikuler memiliki nilai akademik lebih tinggi dan tingkat stres lebih rendah. Namun, sekolah X memiliki anggaran terbatas untuk ekskul. Langkah yang paling tepat adalah...",options:["Menghapus semua kegiatan ekskul","Mengembangkan program ekskul berbasis partisipasi komunitas dan sumber daya lokal yang minim biaya","Hanya menyediakan ekskul untuk siswa berprestasi","Meminta siswa membayar biaya ekskul yang tinggi"],correct:2},
+{ind:2,q:"Bacalah narasi: 'Di era digital, banyak informasi hoaks beredar di kalangan siswa. Seorang siswa menyebarkan berita bahwa ujian nasional dihapuskan, yang kemudian menimbulkan kepanikan. Ternyata berita tersebut tidak benar.' Tindakan yang paling tepat untuk mencegah hal serupa adalah...",options:["Menghilangkan akses internet di sekolah","Mengajarkan literasi digital dan kemampuan verifikasi informasi kepada siswa","Melarang siswa menggunakan smartphone","Menghukum siswa yang menyebarkan hoaks"],correct:1},
+{ind:2,q:"Sebuah penelitian menunjukkan bahwa siswa yang tidur cukup (8-9 jam) memiliki daya ingat 30% lebih baik. Namun, banyak siswa kelas 9 begadang untuk belajar atau bermain game. Strategi yang paling efektif adalah...",options:["Memaksa siswa tidur jam 8 malam","Mengedukasi tentang pentingnya tidur dan mengatur beban tugas yang tidak berlebihan","Menghilangkan semua pekerjaan rumah","Mengizinkan siswa tidur di kelas"],correct:3},
+{ind:2,q:"Bacalah teks: 'Perubahan iklim menyebabkan cuaca ekstrem yang mempengaruhi jadwal sekolah. Banjir rutin terjadi saat musim hujan sehingga siswa tidak bisa datang ke sekolah. Beberapa sekolah mulai menerapkan sistem pembelajaran daring saat cuaca buruk.' Kelemahan dari sistem ini adalah...",options:["Semua siswa memiliki akses internet dan perangkat yang memadai","Kesenjangan digital dapat memperlebar ketimpangan pendidikan antara siswa mampu dan kurang mampu","Cuaca tidak mempengaruhi belajar","Pembelajaran daring selalu lebih efektif"],correct:0},
+{ind:2,q:"Seorang siswa bernama Andi sering membolos sekolah. Setelah ditelusuri, ternyata Andi tinggal bersama neneknya karena orang tuanya bekerja di luar kota. Andi merasa kesepian dan tidak termotivasi. Pendekatan yang paling tepat adalah...",options:["Menghukum Andi dengan skorsing","Mengabaikan masalah karena ini urusan keluarga","Melibatkan orang tua melalui komunikasi, memberikan pendampingan konseling, dan menciptakan lingkungan sekolah yang mendukung","Memindahkan Andi ke sekolah lain"],correct:1},
+{ind:2,q:"Bacalah narasi: 'Perpustakaan sekolah SMP 56 Jakarta memiliki koleksi buku yang terbatas dan sebagian besar sudah usang. Kunjungan siswa ke perpustakaan hanya 5% dari total siswa. Sementara itu, 85% siswa lebih sering mengakses informasi dari internet.' Langkah transformasi perpustakaan yang paling tepat adalah...",options:["Menutup perpustakaan karena tidak ada yang mengunjungi","Mempertahankan kondisi perpustakaan apa adanya","Mengembangkan perpustakaan digital hybrid yang menggabungkan koleksi fisik yang diperbarui dengan akses database online dan program literasi yang menarik","Membeli buku sebanyak-banyaknya tanpa strategi"],correct:2},
+{ind:2,q:"Sebuah sekolah menerapkan sistem zonasi untuk penerimaan siswa baru. Dampaknya, sekolah menerima siswa dengan kemampuan akademik yang sangat beragam. Guru mengeluh kesulitan mengajar karena perbedaan level. Solusi terbaik adalah...",options:["Menolak siswa dengan kemampuan rendah","Menerapkan differentiated instruction dan pembelajaran berbasis kelompok dengan tingkat kesulitan berbeda","Mengembalikan sistem seleksi akademik","Membiarkan guru mengajar tanpa perubahan"],correct:0},
+{ind:2,q:"Bacalah teks: 'Bullying di sekolah semakin meningkat. Sebuah survei internal menunjukkan 30% siswa pernah mengalami bullying verbal, 15% bullying fisik, dan 10% cyberbullying. Banyak korban tidak melaporkan karena takut dianggap lemah.' Program anti-bullying yang paling komprehensif adalah...",options:["Menghukum pelaku tanpa proses penyelidikan","Mengadakan kampanye satu kali dan menganggap masalah selesai","Membuat sistem pelaporan anonim, edukasi berkala, pembentukan tim anti-bullying, dan konseling untuk korban maupun pelaku","Mengabaikan karena bullying adalah bagian dari tumbuh kembang"],correct:3},
+{ind:2,q:"Seorang siswa berkebutuhan khusus (ABK) jenis disleksia dimasukkan ke kelas reguler. Ia kesulitan membaca tetapi memiliki kemampuan visual yang luar biasa. Guru harus menyesuaikan pembelajaran. Pendekatan yang tepat adalah...",options:["Memindahkan ABK ke sekolah khusus","Memperlakukan ABK sama persis dengan siswa lain tanpa penyesuaian","Menggunakan metode pembelajaran multisensorik, memberikan materi dalam format audio/visual, dan memberikan waktu tambahan untuk tugas membaca","Memberikan tugas yang lebih mudah tanpa melibatkan ABK dalam kegiatan kelas"],correct:1},
+{ind:2,q:"Bacalah narasi: 'Program makan siang gratis di sekolah bertujuan meningkatkan gizi siswa. Setelah 3 bulan, data menunjukkan peningkatan kehadiran siswa 10% dan penurunan keluhan sakit perut. Namun, ada keluhan tentang variasi menu yang monoton.' Tindakan perbaikan yang tepat adalah...",options:["Menghentikan program karena ada keluhan","Mempertahankan menu yang sama","Melibatkan ahli gizi untuk diversifikasi menu, survei preferensi siswa, dan tetap menjaga standar nutrisi","Mengganti program makan siang dengan uang tunai"],correct:2},
+{ind:3,q:"Sebuah sekolah memiliki 360 siswa kelas 9. Hasil ujian menunjukkan 45% siswa mendapat nilai ≥80, 35% mendapat nilai 60-79, dan sisanya di bawah 60. Berapa jumlah siswa yang mendapat nilai di bawah 60?",options:["54 siswa","72 siswa","90 siswa","126 siswa"],correct:2},
+{ind:3,q:"Guru fisika melakukan eksperimen tentang gerak lurus beraturan. Sebuah benda bergerak dengan kecepatan 5 m/s selama 12 detik. Berapa jarak yang ditempuh benda tersebut?",options:["60 meter","17 meter","2,4 meter","60 km"],correct:0},
+{ind:3,q:"Sekolah mengalokasikan anggaran Rp 24.000.000 untuk program literasi. 40% untuk pembelian buku, 25% untuk pelatihan guru, dan sisanya untuk kegiatan siswa. Berapa anggaran untuk kegiatan siswa?",options:["Rp 6.000.000","Rp 8.400.000","Rp 9.600.000","Rp 15.600.000"],correct:1},
+{ind:3,q:"Rata-rata nilai ujian Matematika kelas 9A adalah 78 dengan 30 siswa. Jika 5 siswa tambahan dengan rata-rata nilai 88 bergabung, berapakah rata-rata nilai baru?",options:["78,5","79,4","80,0","83,0"],correct:1},
+{ind:3,q:"Sebuah bak air berbentuk balok memiliki panjang 80 cm, lebar 50 cm, dan tinggi 60 cm. Jika bak terisi 3/4 penuh, berapa liter air di dalam bak tersebut?",options:["240 liter","180 liter","120 liter","360 liter"],correct:1},
+{ind:4,q:"Sekolah akan memilih antara membeli komputer baru atau renovasi laboratorium. Data menunjukkan 60% komputer sudah rusak dan tidak bisa diperbaiki, sementara laboratorium masih bisa digunakan dengan perbaikan minor. Keputusan yang paling tepat adalah...",options:["Merenovasi laboratorium karena lebih murah","Membeli komputer baru karena kebutuhan mendesak dan berdampak langsung pada pembelajaran","Menunda keduanya","Membeli komputer murah berkualitas rendah"],correct:1},
+{ind:4,q:"Seorang siswa harus memilih antara mengikuti les privat Matematika atau bergabung dengan tim robotika sekolah. Data menunjukkan nilai Matematika siswa di atas rata-rata kelas tetapi minat terbesar adalah di bidang robotika. Keputusan terbaik adalah...",options:["Wajib ikut les privat karena Matematika lebih penting","Mengikuti tim robotika karena sesuai minat dan bakat, sambil tetap menjaga nilai Matematika yang sudah baik","Menolak keduanya","Ikut keduanya tanpa pertimbangan waktu"],correct:2},
+{ind:4,q:"Sekolah mendapat dua tawaran: Program A dari NGO luar negeri dengan dana besar tetapi kurikulum tidak sesuai konteks Indonesia, Program B dari Dinas Pendidikan dengan dana lebih kecil tetapi selaras dengan kurikulum nasional dan kebutuhan lokal. Keputusan terbaik adalah...",options:["Memilih Program A karena dananya besar","Menolak keduanya","Memilih Program B karena relevansi dan keberlanjutan program lebih terjamin","Menggabungkan keduanya tanpa modifikasi"],correct:3},
+{ind:4,q:"Data menunjukkan tingkat absensi siswa meningkat 20% saat musim hujan. Beberapa siswa tinggal di daerah yang sering banjir. Langkah yang paling tepat diambil sekolah adalah...",options:["Menerapkan sistem pembelajaran daring fleksibel saat cuaca ekstrem dan menyediakan transportasi alternatif","Memaksa siswa tetap datang regardless of kondisi","Mengurangi jumlah hari efektif","Mengabaikan karena di luar kendali sekolah"],correct:0},
+{ind:4,q:"Seorang wali kelas harus menentukan siswa yang mendapat rekomendasi beasiswa. Kandidat A: nilai akademik tinggi tetapi aktif bullying. Kandidat B: nilai cukup tetapi aktif dalam kegiatan sosial dan tidak pernah melanggar aturan. Kandidat C: nilai sangat tinggi, karakter baik, tetapi berasal dari keluarga mampu. Berdasarkan bukti dan pertimbangan holistik, siapa yang paling tepat?",options:["Kandidat A karena nilai tertinggi","Kandidat B karena memiliki karakter baik, kebutuhan, dan kontribusi sosial meskipun nilai cukup","Kandidat C karena paling sempurna","Tidak ada yang layak"],correct:1}
+]},
+psychomotor: {title:"Aspek Keterampilan (Psikomotorik)",indicators:[{name:"Mengembangkan gagasan menjadi karya/tindakan kreatif",count:4},{name:"Menilai argumentasi yang diberikan dengan kemampuan analisisnya",count:4},{name:"Bekerja sama dalam tim yang beragam",count:4},{name:"Beradaptasi dalam berbagai situasi pembelajaran",count:4},{name:"Beradaptasi dalam situasi pembelajaran yang menantang",count:4}],
+questions:[
+{ind:0,q:"Anda memiliki ide untuk membuat aplikasi pengingat tugas sekolah. Langkah pertama yang paling tepat untuk mewujudkan ide tersebut adalah...",options:["Langsung meminta orang lain membuatkan aplikasinya","Membuat sketsa/wireframe alur aplikasi dan menentukan fitur utama sebelum mulai mengembangkan","Mengabaikan ide karena terlalu sulit","Membeli aplikasi yang sudah ada di internet"],correct:1},
+{ind:0,q:"Dalam proyek seni, Anda diminta membuat karya dari bahan daur ulang. Ide manakah yang paling kreatif dan berkelanjutan?",options:["Membeli bahan baru dari toko seni","Membuat instalasi seni dari botol plastik bekas yang disusun menjadi bentuk pohon kehidupan","Mendaur ulang dengan cara membakar sampah","Tidak membuat karya sama sekali"],correct:3},
+{ind:0,q:"Anda ingin meningkatkan minat baca di kelas. Gagasan kreatif yang paling efektif adalah...",options:["Membuat 'pojok baca tematik' dengan dekorasi menarik, sistem reward, dan diskusi buku mingguan yang melibatkan siswa","Memaksa setiap siswa membaca 1 buku per minggu","Menghilangkan jam istirahat untuk membaca","Melarang siswa membawa smartphone"],correct:0},
+{ind:0,q:"Untuk proyek IPA, Anda ditugaskan membuat eksperimen sederhana tentang pencemaran air. Pendekatan paling kreatif adalah...",options:["Menyalin eksperimen dari buku tanpa modifikasi","Membuat video dokumentasi eksperimen menggunakan air dari berbagai sumber di sekitar sekolah dengan analisis perbandingan visual","Tidak melakukan eksperimen","Hanya membaca teori tanpa praktik"],correct:2},
+{ind:1,q:"Teman Anda berargumen: 'Belajar kelompok selalu lebih efektif daripada belajar sendiri karena bisa saling membantu.' Analisis Anda yang paling tepat adalah...",options:["Argumen tersebut sepenuhnya benar tanpa pengecualian","Argumen tersebut sepenuhnya salah","Argumen tersebut memiliki dasar kebenaran tetapi efektivitas belajar kelompok bergantung pada dinamika kelompok, materi, dan gaya belajar masing-masing individu","Belajar kelompok tidak pernah efektif"],correct:2},
+{ind:1,q:"Seorang siswa berargumen bahwa 'ujian online lebih adil karena semua siswa mendapat soal yang sama.' Bagaimana Anda menganalisis argumentasi ini?",options:["Argumen tersebut mengabaikan faktor kesenjangan akses teknologi dan koneksi internet yang dapat mempengaruhi keadilan","Argumen tersebut 100% benar","Ujian online tidak perlu dianalisis","Semua siswa pasti punya akses internet yang sama"],correct:0},
+{ind:1,q:"Guru berargumen bahwa 'siswa yang rajin mencatat pasti berprestasi.' Analisis kritis yang tepat adalah...",options:["Rajin mencatat tidak ada hubungannya dengan prestasi","Kegiatan mencatat hanya membuang waktu","Tidak semua siswa berprestasi harus mencatat","Argumen tersebut cenderung benar namun prestasi juga dipengaruhi pemahaman konsep, motivasi, dan metode belajar, bukan sekadar aktivitas mencatat"],correct:3},
+{ind:1,q:"Teman Anda berkata: 'Tidak perlu belajar sejarah karena tidak berguna untuk masa depan.' Analisis Anda:",options:["Sejarah memang tidak penting","Sejarah hanya untuk orang yang mau jadi sejarawan","Belajar sejarah tidak ada gunanya","Argumen tersebut keliru karena belajar sejarah mengajarkan berpikir kritis, memahami pola peradaban, dan mengambil pelajaran dari masa lalu untuk mengambil keputusan di masa depan"],correct:1},
+{ind:2,q:"Dalam kelompok tugas, ada anggota yang berasal dari latar belakang budaya berbeda dan memiliki gaya komunikasi yang berbeda. Sikap terbaik Anda adalah...",options:["Menghargai perbedaan, mendengarkan perspektif masing-masing, dan membagi tugas sesuai kelebihan masing-m anggota","Memaksa semua anggota mengikuti gaya komunikasi Anda","Mengeluarkan anggota yang berbeda dari kelompok","Bekerja sendiri tanpa melibatkan anggota lain"],correct:0},
+{ind:2,q:"Tim Anda terdiri dari siswa yang memiliki kemampuan akademik berbeda. Dalam proyek presentasi, bagaimana Anda membagi tugas?",options:["Memberikan semua tugas kepada siswa paling pintar","Memberikan tugas yang sama beratnya kepada semua anggota tanpa mempertimbangkan kemampuan","Membagi tugas berdasarkan kekuatan masing-masing: siswa yang baik riset melakukan penelitian, yang baik presentasi menjadi penyampai, dan memberikan pendampingan bagi yang perlu bantuan","Tidak melibatkan siswa dengan kemampuan rendah"],correct:2},
+{ind:2,q:"Saat kerja kelompok, dua anggota tim berselisih pendapat tentang pendekatan proyek. Peran Anda sebagai mediator adalah...",options:["Memihak salah satu pihak","Mengabaikan konflik","Mendorong kedua pihak untuk menjelaskan argumennya, mencari titik temu, dan mengarahkan pada keputusan yang mengutamakan tujuan proyek","Menghentikan proyek"],correct:1},
+{ind:2,q:"Anda bekerja dalam tim yang anggotanya memiliki jadwal berbeda karena kegiatan ekstrakurikuler. Strategi kerja sama yang paling efektif adalah...",options:["Memaksa semua anggota hadir di waktu yang sama","Menetapkan tenggat waktu fleksibel dengan komunikasi daring, membagi tugas yang bisa dikerjakan mandiri, dan menjadwalkan pertemuan singkat secara berkala","Bekerja tanpa koordinasi","Mengeluh kepada guru"],correct:3},
+{ind:3,q:"Guru tiba-tiba mengubah metode pembelajaran dari ceramah menjadi diskusi kelompok tanpa persiapan. Sikap adaptif yang tepat adalah...",options:["Menolak berpartisipasi karena tidak siap","Keluar dari kelas","Mengeluh kepada teman","Aktif menyesuaikan diri dengan berpartisipasi dalam diskusi dan berkontribusi sesuai kemampuan"],correct:3},
+{ind:3,q:"Sekolah beralih dari pembelajaran tatap muka ke daring karena kondisi tertentu. Anda memiliki keterbatasan perangkat. Langkah adaptif yang tepat adalah...",options:["Berhenti belajar sama sekali","Mengomunikasikan keterbatasan kepada sekolah/guru, memanfaatkan perangkat yang tersedia secara optimal, dan mencari alternatif seperti belajar di perpustakaan atau meminjam perangkat","Menyalahkan sekolah atas perubahan","Hanya mengerjakan tugas yang mudah"],correct:1},
+{ind:3,q:"Anda dipindahkan ke kelas baru dengan kurikulum yang berbeda dari kelas sebelumnya. Strategi adaptasi yang efektif adalah...",options:["Meminta pindah kembali ke kelas lama","Mengabaikan kurikulum baru","Mengidentifikasi perbedaan kurikulum, mencari materi yang belum dipelajari, meminta bantuan guru/teman, dan membuat rencana belajar untuk mengejar ketertinggalan","Menyerah karena terlalu berbeda"],correct:2},
+{ind:3,q:"Dalam pelajaran praktikum, alat yang tersedia berbeda dari yang dijelaskan di buku. Anda harus...",options:["Membatalkan praktikum","Mengeluh kepada guru","Menunggu alat yang sesuai datang","Berkreasi dengan alat yang tersedia untuk mencapai tujuan eksperimen yang sama"],correct:0},
+{ind:4,q:"Anda diberikan tugas proyek yang sangat kompleks dengan deadline singkat. Pendekatan adaptif terbaik adalah...",options:["Menyerah dan tidak mengumpulkan tugas","Memecah proyek menjadi bagian-bagian kecil, memprioritaskan tugas paling penting, meminta bantuan jika diperlukan, dan mengelola waktu dengan efektif","Mengeluh tanpa bertindak","Menyalin pekerjaan teman"],correct:1},
+{ind:4,q:"Saat presentasi di depan kelas, peralatan presentasi tiba-tiba rusak. Anda harus...",options:["Tidak jadi presentasi","Tetap tenang, menggunakan metode alternatif seperti penjelasan verbal, papan tulis, atau media sederhana lainnya untuk menyampaikan materi","Menyalahkan teknisi","Menangis di depan kelas"],correct:3},
+{ind:4,q:"Anda ditempatkan dalam kelompok yang anggotanya tidak kooperatif dan tidak mengerjakan bagiannya. Tindakan adaptif Anda:",options:["Mengerjakan semuanya sendiri tanpa memberi tahu siapa pun","Melaporkan kepada guru tanpa mencoba menyelesaikan dulu","Mengomunikasikan harapan, memberikan dukungan, dan jika tidak berhasil, melaporkan kepada guru dengan bukti upaya kolaborasi","Keluar dari kelompok"],correct:2},
+{ind:4,q:"Guru memberikan soal ujian dengan tingkat kesulitan jauh di atas materi yang diajarkan. Sikap adaptif Anda:",options:["Mengerjakan semampu sendiri, menjawab soal yang bisa dipecahkan dengan logika dan pengetahuan yang dimiliki, dan tidak panik","Mengosongkan semua jawaban","Mencontek teman","Menyerah dan tidak mengerjakan sama sekali"],correct:0}
+]},
+affective: {title:"Aspek Sikap (Afektif)",indicators:[{name:"Menunjukkan akhlak mulia secara konsisten dalam kehidupan sosial",count:5},{name:"Menghargai keberagaman dan menolak diskriminasi",count:5},{name:"Bertanggung jawab atas proses belajar dan pengembangan diri",count:5},{name:"Peduli terhadap kesehatan diri dan lingkungan",count:5}],
+questions:[
+{ind:0,q:"Anda melihat teman mencontek saat ujian. Sikap yang mencerminkan akhlak mulia adalah...",options:["Ikut mencontek agar nilai tidak jauh berbeda","Membiarkan saja karena bukan urusan Anda","Menegur teman dengan sopan setelah ujian dan menyarankan untuk belajar lebih giat","Memergoki teman di depan seluruh kelas"],correct:2},
+{ind:0,q:"Seorang teman meminjam buku Anda dan mengembalikannya dalam keadaan rusak. Sikap terbaik Anda adalah...",options:["Memaafkan dengan lapang dada dan meminta teman lebih berhati hati lain waktu","Memarahi teman di depan umum","Meminta penggantian dengan harga berlipat","Tidak mau meminjamkan lagi selamanya"],correct:0},
+{ind:0,q:"Anda menemukan dompet berisi uang di halaman sekolah. Tindakan yang mencerminkan akhlak mulia adalah...",options:["Mengambil uangnya dan membuang dompetnya","Membiarkan dompet di tempat ditemukan","Menyerahkan dompet kepada guru atau petugas sekolah untuk dikembalikan kepada pemiliknya","Membagi uang dengan teman"],correct:1},
+{ind:0,q:"Guru Anda menjelaskan materi dengan cara yang sulit dipahami dan Anda merasa frustrasi. Sikap yang tepat adalah...",options:["Meninggalkan kelas","Mengeluh di media sosial","Tidak mendengarkan penjelasan guru","Bertanya dengan sopan apakah guru bisa menjelaskan dengan cara lain atau meminta penjelasan tambahan"],correct:3},
+{ind:0,q:"Teman sekelas Anda sedang sakit dan tidak masuk sekolah selama seminggu. Tindakan yang mencerminkan akhlak mulia adalah...",options:["Mengunjungi atau menghubungi teman tersebut, menawarkan bantuan catatan pelajaran, dan mendoakan kesembuhannya","Mengabaikan karena bukan teman dekat","Bergosip tentang ketidakhadiran teman","Bersyukur karena tidak ada saingan nilai"],correct:0},
+{ind:1,q:"Di kelas Anda ada siswa baru yang berasal dari daerah berbeda dengan logat dan kebiasaan yang berbeda. Beberapa siswa mulai menirukan logatnya sebagai ejekan. Sikap Anda adalah...",options:["Ikut menirukan karena lucu","Menegur teman yang mengejek, menghargai perbedaan, dan membantu siswa baru beradaptasi","Berpura-pura tidak mendengar","Menjauhi siswa baru"],correct:1},
+{ind:1,q:"Sekolah Anda memiliki siswa dari berbagai agama dan suku. Saat perayaan hari besar keagamaan, sikap yang paling tepat adalah...",options:["Hanya merayakan hari besar agama sendiri","Menghormati perayaan semua agama, berpartisipasi dalam kegiatan yang bersifat mempersatukan, dan tidak mengganggu ibadah teman yang berbeda agama","Mengkritik perayaan agama lain","Melarang teman merayakan hari besar agamanya"],correct:3},
+{ind:1,q:"Anda mendengar teman membuat komentar diskriminatif tentang siswa yang kurang mampu secara ekonomi. Reaksi terbaik Anda adalah...",options:["Menyampaikan bahwa komentar tersebut tidak tepat dan menyakiti, serta mengingatkan bahwa setiap orang memiliki martabat yang sama","Ikut berkomentar diskriminatif","Diam saja karena tidak ingin terlibat","Menertawakan komentar tersebut"],correct:0},
+{ind:1,q:"Dalam pemilihan ketua OSIS, ada kandidat yang didiskriminasi karena jenis kelaminnya oleh sebagian siswa. Sikap Anda:",options:["Mendukung diskriminasi karena sudah biasa","Tidak peduli dengan hasil pemilihan","Mendukung kandidat yang dianggap paling kompeten regardless of gender dan menyuarakan kesetaraan","Memilih berdasarkan popularitas saja"],correct:2},
+{ind:1,q:"Seorang teman difabel (berkebutuhan khusus) ingin bergabung dalam kelompok olahraga. Sikap yang mencerminkan penghargaan terhadap keberagaman adalah...",options:["Menolaknya karena akan menghambat permainan","Menyambutnya, menyesuaikan aktivitas agar bisa berpartisipasi, dan memberikan dukungan","Membiarkannya duduk di pinggir","Mengasihani dia"],correct:1},
+{ind:2,q:"Anda mendapat nilai ujian yang jauh di bawah harapan. Sikap yang mencerminkan tanggung jawab terhadap belajar adalah...",options:["Menyalahkan guru karena soal terlalu sulit","Menyalahkan teman yang mengganggu","Mengabaikan nilai tersebut dan tidak berubah","Menganalisis kesalahan, membuat rencana perbaikan, dan meminta bantuan jika diperlukan"],correct:3},
+{ind:2,q:"Anda memiliki kebiasaan menunda-nunda mengerjakan tugas (prokrastinasi). Langkah pengembangan diri yang tepat adalah...",options:["Menerima kebiasaan itu karena semua orang begitu","Membuat jadwal belajar terstruktur, menetapkan deadline pribadi, dan menggunakan teknik manajemen waktu seperti Pomodoro","Menunggu motivasi datang sendiri","Menyerah karena sulit diubah"],correct:1},
+{ind:2,q:"Guru memberikan tugas kelompok dan Anda ditunjuk sebagai ketua. Bentuk tanggung jawab Anda adalah...",options:["Mengerjakan semuanya sendiri","Membagi tugas secara adil, memastikan setiap anggota memahami perannya, memonitor progres, dan melaporkan kepada guru jika ada kendala","Menyerahkan semua tugas kepada anggota","Tidak peduli dengan hasil kelompok"],correct:2},
+{ind:2,q:"Anda menyadari bahwa kemampuan Bahasa Inggris Anda masih lemah. Tindakan pengembangan diri yang tepat adalah...",options:["Menerima kelemahan tanpa usaha","Menyalahkan sistem pendidikan","Menghindari pelajaran Bahasa Inggris","Membuat rencana belajar mandiri, berlatih setiap hari, menggunakan aplikasi belajar, dan berani praktik berbicara"],correct:0},
+{ind:2,q:"Anda diberikan kebebasan memilih topik untuk proyek akhir. Sikap bertanggung jawab adalah...",options:["Menyelesaikan proyek asal jadi asal selesai","Menunggu teman memilih topik lalu meniru","Memilih topik yang paling mudah tanpa pertimbangan","Memilih topik yang sesuai minat, melakukan riset mendalam, mengerjakan dengan sungguh-sungguh, dan mengevaluasi hasil sebelum pengumpulan"],correct:3},
+{ind:3,q:"Anda sering sakit karena jarang olahraga dan pola makan tidak teratur. Langkah yang mencerminkan kepedulian terhadap kesehatan adalah...",options:["Terus melanjutkan kebiasaan yang sama","Hanya minum vitamin tanpa mengubah pola hidup","Membuat jadwal olahraga rutin, memperbaiki pola makan dengan gizi seimbang, dan istirahat cukup","Berolahraga berlebihan tanpa istirahat"],correct:2},
+{ind:3,q:"Di lingkungan sekolah banyak sampah berserakan. Sikap peduli lingkungan yang tepat adalah...",options:["Membiarkan karena bukan tugas Anda","Mengambil inisiatif membuang sampah pada tempatnya, mengajak teman menjaga kebersihan, dan mengusulkan program kebersihan sekolah","Hanya membersihkan area sendiri dan mengabaikan area lain","Mengeluh tanpa bertindak"],correct:1},
+{ind:3,q:"Teman Anda merokok di area tersembunyi sekolah. Anda mengetahui hal ini. Tindakan yang mencerminkan kepedulian terhadap kesehatan adalah...",options:["Ikut merokok bersama","Membiarkan karena bukan urusan Anda","Menasehati teman tentang bahaya merokok, melaporkan kepada guru pembimbing jika diperlukan, dan mengajak teman menjalani gaya hidup sehat","Menyebarluaskan informasi tersebut ke seluruh sekolah untuk mempermalukan teman"],correct:3},
+{ind:3,q:"Kualitas udara di sekitar sekolah menurun karena polusi kendaraan. Upaya yang bisa Anda lakukan adalah...",options:["Menggunakan masker saat bepergian, mendorong sekolah untuk menanam lebih banyak pohon, dan mengkampanyekan penggunaan transportasi ramah lingkungan","Tidak peduli karena tidak bisa mengubah apapun","Menutup seluruh jendela kelas sepanjang hari","Berpindah sekolah"],correct:0},
+{ind:3,q:"Anda menyadari bahwa teman sekelas mengalami stres berat menjelang ujian. Bentuk kepedulian Anda:",options:["Mengabaikan karena setiap orang harus mengurus dirinya sendiri","Menertawakan teman yang stres","Menawarkan dukungan emosional, mengajak berdiskusi atau relaksasi, dan menyarankan berkonsultasi dengan guru BK jika diperlukan","Menyuruh teman berhenti sekolah"],correct:2}
+]}
+};
+// ⚠️ Karena keterbatasan karakter, silakan paste array `questions` dari file `index.txt` asli Anda di sini.
+// Struktur array tetap sama persis, hanya fungsi JS & CSS yang dimodifikasi.
+
+function initSystem(){totalQuestions = questions.cognitive.questions.length + questions.psychomotor.questions.length + questions.affective.questions.length;['cognitive','psychomotor','affective'].forEach(a=>{questions[a].questions.forEach((q,i)=>{ answers[getGlobalIndex(a,i)] = null; });});}
+function getGlobalIndex(aspect, localIdx){let offset = 0;if(aspect === 'psychomotor') offset = questions.cognitive.questions.length;if(aspect === 'affective') offset = questions.cognitive.questions.length + questions.psychomotor.questions.length;return offset + localIdx;}
+function checkPassword(){const p=document.getElementById('accessPassword').value;if(p===ACCESS_PASSWORD){document.getElementById('passwordModal').classList.add('hidden')}else{document.getElementById('passError').style.display='block'}}
+function startAssessment(){const name=document.getElementById('studentName').value.trim();const nis=document.getElementById('studentNIS').value.trim();const cls=document.getElementById('studentClass').value;if(!name||!nis||!cls){alert('Mohon lengkapi Nama, NIS, dan Kelas!');return}studentInfo={name,nis,cls};initSystem();document.getElementById('loginSection').classList.add('hidden');document.getElementById('assessmentSection').classList.remove('hidden');renderAspectNav();navigateToAspect('cognitive');}
+function renderAspectNav(){const nav=document.getElementById('aspectNav');nav.innerHTML='';[{key:'cognitive',label:'📚 Pengetahuan'},{key:'psychomotor',label:'🔧 Keterampilan'},{key:'affective',label:'❤️ Sikap'}].forEach(a=>{const btn=document.createElement('button');btn.className='aspect-btn';btn.textContent=a.label;btn.onclick=()=>navigateToAspect(a.key);btn.id='aspectBtn_'+a.key;nav.appendChild(btn);});}
+function updateAspectNav(){['cognitive','psychomotor','affective'].forEach(a=>{const btn=document.getElementById('aspectBtn_'+a);btn.className='aspect-btn '+(a===currentAspect?'active':'');btn.classList.add(isAspectAnswered(a)?'answered':'unanswered');});}
+function isAspectAnswered(aspect){return questions[aspect].questions.every((q,i)=>answers[getGlobalIndex(aspect,i)]!==null)}
+function getAspectProgress(aspect){return questions[aspect].questions.filter((q,i)=>answers[getGlobalIndex(aspect,i)]!==null).length}
+function navigateToAspect(aspect){currentAspect=aspect;currentQuestionIndex=0;document.getElementById('aspectTitle').textContent=questions[aspect].title;updateAspectNav();renderIndicatorNav();renderQuestion();updateProgress();}
+function renderIndicatorNav(){const nav=document.getElementById('navIndicators');nav.innerHTML='';questions[currentAspect].indicators.forEach((ind,i)=>{const div=document.createElement('div');div.className='nav-ind';div.textContent=ind.name;div.onclick=()=>{let s=0;for(let j=0;j<i;j++)s+=questions[currentAspect].indicators[j].count;currentQuestionIndex=s;renderQuestion();updateProgress();renderIndicatorNav()};nav.appendChild(div);});updateIndicatorNav();}
+function isIndicatorAnswered(aspect, indIdx){let s=0;for(let i=0;i<indIdx;i++)s+=questions[aspect].indicators[i].count;let c=questions[aspect].indicators[indIdx].count;for(let i=s;i<s+c;i++)if(answers[getGlobalIndex(aspect,i)]===null)return false;return true;}
+function updateIndicatorNav(){questions[currentAspect].indicators.forEach((ind,i)=>{let el=document.getElementById('navIndicators').children[i];el.className='nav-ind '+(isIndicatorAnswered(currentAspect,i)?'answered':'unanswered');let s=0;for(let j=0;j<i;j++)s+=questions[currentAspect].indicators[j].count;if(currentQuestionIndex>=s && currentQuestionIndex<s+ind.count)el.classList.add('active');});}
+function renderQuestion(){const q=questions[currentAspect].questions[currentQuestionIndex];const gi=getGlobalIndex(currentAspect,currentQuestionIndex);document.getElementById('questionText').innerHTML=`<strong>Soal ${currentQuestionIndex+1}</strong><br>${q.q}`;const container=document.getElementById('optionsContainer');container.innerHTML='';const labels=['A','B','C','D'];q.options.forEach((opt,i)=>{const div=document.createElement('div');div.className='option'+(answers[gi]===i?' selected':'');div.innerHTML=`<input type="radio" name="q${gi}" value="${i}" ${answers[gi]===i?'checked':''}><span><strong>${labels[i]}.</strong> ${opt}</span>`;div.onclick=()=>selectAnswer(gi,i);container.appendChild(div);});updateIndicatorNav();updateButtons();document.getElementById('questionCounter').textContent=`Soal ${getGlobalIndex(currentAspect,currentQuestionIndex)+1} dari ${totalQuestions}`;}
+function selectAnswer(globalIdx, optIdx){answers[globalIdx]=optIdx;renderQuestion();updateProgress();updateIndicatorNav();updateAspectNav();}
+function updateProgress(){let answered=0;Object.values(answers).forEach(v=>{if(v!==null)answered++});const pct=Math.round((answered/totalQuestions)*100);document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressText').textContent=`Dijawab: ${answered}/${totalQuestions} (${pct}%)`;}
+function updateButtons(){const qList=questions[currentAspect].questions;const isLast=currentQuestionIndex===qList.length-1;document.getElementById('prevBtn').disabled=currentQuestionIndex===0;if(isLast){const nextBtn=document.getElementById('nextBtn');if(currentAspect==='cognitive'){nextBtn.textContent='Lanjut ke Keterampilan →';nextBtn.className='btn btn-primary';nextBtn.onclick=()=>navigateToAspect('psychomotor')}else if(currentAspect==='psychomotor'){nextBtn.textContent='Lanjut ke Sikap →';nextBtn.className='btn btn-primary';nextBtn.onclick=()=>navigateToAspect('affective')}else{nextBtn.textContent='📤 KIRIM JAWABAN';nextBtn.className='btn btn-success';nextBtn.onclick=()=>showConfirmModal()}}else{const nextBtn=document.getElementById('nextBtn');nextBtn.textContent='Selanjutnya →';nextBtn.className='btn btn-primary';nextBtn.onclick=handleNext}}
+function handleNext(){if(currentQuestionIndex<questions[currentAspect].questions.length-1){currentQuestionIndex++;renderQuestion();updateProgress()}}
+function prevQuestion(){if(currentQuestionIndex>0){currentQuestionIndex--;renderQuestion();updateProgress()}}
+function showConfirmModal(){let unanswered=0;Object.values(answers).forEach(v=>{if(v===null)unanswered++});document.getElementById('confirmText').innerHTML=unanswered>0?`Anda masih memiliki <b>${unanswered} soal belum dijawab</b>. Yakin ingin mengirim sekarang?<br><small>Jawaban yang kosong akan dianggap salah.</small>`:'Semua soal sudah dijawab. Siap untuk mengirim?';document.getElementById('confirmModal').classList.remove('hidden');}
+function closeConfirm(){document.getElementById('confirmModal').classList.add('hidden')}
+async function finalSubmit(){closeConfirm();document.getElementById('loadingOverlay').classList.remove('hidden');const results=calculateResults();try{const res = await sendToSpreadsheet(results);if(res.status === 'success'){SERVER_PDF_URL = res.pdfUrl;showReport(results);document.getElementById('assessmentSection').classList.add('hidden');document.getElementById('reportSection').classList.remove('hidden');}else{alert('Gagal memproses laporan: ' + res.message);}}catch(e){alert('Terjadi kesalahan koneksi. Coba lagi.');}finally{document.getElementById('loadingOverlay').classList.add('hidden');}}
+function calculateResults(){let results={};['cognitive','psychomotor','affective'].forEach(aspect=>{results[aspect]={total:0,correct:0,indicators:{}};questions[aspect].questions.forEach((q,i)=>{const gi=getGlobalIndex(aspect,i);results[aspect].total++;if(answers[gi]===q.correct) results[aspect].correct++;});let startIdx=0;questions[aspect].indicators.forEach((ind,i)=>{let t=0,c=0;for(let j=startIdx;j<startIdx+ind.count;j++){t++;if(answers[getGlobalIndex(aspect,j)]===questions[aspect].questions[j].correct) c++;}results[aspect].indicators[ind.name]={total:t,correct:c};startIdx+=ind.count;});results[aspect].percentage=Math.round((results[aspect].correct/results[aspect].total)*100);});results.totalCorrect=['cognitive','psychomotor','affective'].reduce((s,a)=>s+results[a].correct,0);results.overallPercentage=Math.round((results.totalCorrect/totalQuestions)*100);return results;}
+async function sendToSpreadsheet(results){const payload={name:studentInfo.name,nis:studentInfo.nis,class:studentInfo.cls,cognitive_correct:results.cognitive.correct,cognitive_pct:results.cognitive.percentage,psychomotor_correct:results.psychomotor.correct,psychomotor_pct:results.psychomotor.percentage,affective_correct:results.affective.correct,affective_pct:results.affective.percentage,overall_pct:results.overallPercentage};const response=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)});return response.json();}
+function getBadge(pct){return pct>=75?'<span class="badge badge-good">Baik</span>':pct>=50?'<span class="badge badge-average">Cukup</span>':'<span class="badge badge-low">Perlu Bimbingan</span>'}
+function getRec(pct){return pct>=75?"Pertahankan dan tingkatkan ke level kompetitif.":pct>=50?"Fokus pada indikator dengan persentase terendah.":"Perlu pendampingan intensif dan strategi belajar terstruktur."}
+function showReport(results){const r=document.getElementById('reportContent');let html=`<h1>📊 Laporan Analisis Perkembangan Akademik</h1><p style="text-align:center;color:#666">SMP 56 Jakarta | Tahun Ajaran 2025/2026</p><hr style="margin:15px 0">
+<table class="report-table"><tr><td style="text-align:left"><strong>Nama</strong></td><td style="text-align:left">${studentInfo.name}</td></tr><tr><td style="text-align:left"><strong>NIS</strong></td><td style="text-align:left">${studentInfo.nis}</td></tr><tr><td style="text-align:left"><strong>Kelas</strong></td><td style="text-align:left">${studentInfo.cls}</td></tr><tr><td style="text-align:left"><strong>Tanggal</strong></td><td style="text-align:left">${new Date().toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</td></tr></table>
+<div class="score-display">Skor Keseluruhan: ${results.overallPercentage}% ${getBadge(results.overallPercentage)}</div><p style="text-align:center;margin-bottom:20px">Benar: ${results.totalCorrect}/${totalQuestions}</p>
+<table class="report-table"><tr><th>Aspek</th><th>Benar</th><th>Total</th><th>%</th><th>Kategori</th></tr><tr><td>Pengetahuan</td><td>${results.cognitive.correct}</td><td>40</td><td>${results.cognitive.percentage}%</td><td>${getBadge(results.cognitive.percentage)}</td></tr><tr><td>Keterampilan</td><td>${results.psychomotor.correct}</td><td>20</td><td>${results.psychomotor.percentage}%</td><td>${getBadge(results.psychomotor.percentage)}</td></tr><tr><td>Sikap</td><td>${results.affective.correct}</td><td>20</td><td>${results.affective.percentage}%</td><td>${getBadge(results.affective.percentage)}</td></tr></table>
+<h3>💡 Rekomendasi Pengembangan</h3><table class="report-table"><tr><th>Aspek</th><th style="text-align:left">Saran Tindak Lanjut</th></tr><tr><td>Pengetahuan</td><td>${getRec(results.cognitive.percentage)}</td></tr><tr><td>Keterampilan</td><td>${getRec(results.psychomotor.percentage)}</td></tr><tr><td>Sikap</td><td>${getRec(results.affective.percentage)}</td></tr></table>
+<div class="sig-container">
+  <div class="sig-box"><p class="sig-title">Kepala Sekolah</p><span class="sig-spacer-2"></span><p class="sig-name">____________________</p><span class="sig-spacer-1"></span><p class="sig-nip">NIP. ..........................</p></div>
+  <div class="sig-box" style="text-align:right;"><p class="sig-title" style="text-align:right;">Guru Bimbingan Konseling</p><span class="sig-spacer-2"></span><div class="sig-right-inner"><p class="sig-name">____________________</p><span class="sig-spacer-1"></span><p class="sig-nip">NIP. ..........................</p></div></div>
+</div>`;r.innerHTML=html;}
+function downloadPDF(){if(SERVER_PDF_URL){window.open(SERVER_PDF_URL, '_blank');}else{alert('PDF sedang diproses atau belum tersedia.');}}
+</script>
+</body>
+</html>
